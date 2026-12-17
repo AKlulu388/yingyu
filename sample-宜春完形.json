@@ -153,6 +153,44 @@
           ],
           "blanks": [
             41
+          ],
+          "options": [
+            {
+              "no": 41,
+              "answer": "B",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "covers",
+                  "m": "覆盖；包括",
+                  "pos": "v.",
+                  "ph": "/ˈkʌvəz/"
+                },
+                {
+                  "k": "B",
+                  "t": "fills",
+                  "m": "装满；填满",
+                  "pos": "v.",
+                  "ph": "/fɪlz/",
+                  "note": "fill A with B 用 B 装满 A；fill in 填写",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "compares",
+                  "m": "比较；比作",
+                  "pos": "v.",
+                  "ph": "/kəmˈpeəz/"
+                },
+                {
+                  "k": "D",
+                  "t": "combines",
+                  "m": "结合；联合",
+                  "pos": "v.",
+                  "ph": "/kəmˈbaɪnz/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -223,6 +261,44 @@
           ],
           "blanks": [
             42
+          ],
+          "options": [
+            {
+              "no": 42,
+              "answer": "A",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "accidentally",
+                  "m": "偶然地；意外地",
+                  "pos": "adv.",
+                  "ph": "/ˌæksɪˈdentəli/"
+                },
+                {
+                  "k": "B",
+                  "t": "slightly",
+                  "m": "稍微；轻微地",
+                  "pos": "adv.",
+                  "ph": "/ˈslaɪtli/",
+                  "note": "slightly different 略有不同",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "gratefully",
+                  "m": "感激地",
+                  "pos": "adv.",
+                  "ph": "/ˈɡreɪtfli/"
+                },
+                {
+                  "k": "D",
+                  "t": "fearfully",
+                  "m": "害怕地",
+                  "pos": "adv.",
+                  "ph": "/ˈfɪəfli/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -331,6 +407,78 @@
           "blanks": [
             43,
             44
+          ],
+          "options": [
+            {
+              "no": 43,
+              "answer": "D",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "secret",
+                  "m": "秘密",
+                  "pos": "n.",
+                  "ph": "/ˈsiːkrət/"
+                },
+                {
+                  "k": "B",
+                  "t": "happiness",
+                  "m": "幸福；快乐",
+                  "pos": "n.",
+                  "ph": "/ˈhæpinəs/"
+                },
+                {
+                  "k": "C",
+                  "t": "bargain",
+                  "m": "便宜货；讨价还价",
+                  "pos": "n.",
+                  "ph": "/ˈbɑːɡɪn/"
+                },
+                {
+                  "k": "D",
+                  "t": "mistake",
+                  "m": "错误",
+                  "pos": "n.",
+                  "ph": "/mɪˈsteɪk/"
+                }
+              ]
+            },
+            {
+              "no": 44,
+              "answer": "C",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "plan",
+                  "m": "计划",
+                  "pos": "n.",
+                  "ph": "/plæn/"
+                },
+                {
+                  "k": "B",
+                  "t": "gift",
+                  "m": "礼物",
+                  "pos": "n.",
+                  "ph": "/ɡɪft/"
+                },
+                {
+                  "k": "C",
+                  "t": "charge",
+                  "m": "收费；扣款；指控；充电",
+                  "pos": "n./v.",
+                  "ph": "/tʃɑːdʒ/",
+                  "note": "in charge 负责；free of charge 免费",
+                  "unknown": true
+                },
+                {
+                  "k": "D",
+                  "t": "instruction",
+                  "m": "说明；指示",
+                  "pos": "n.",
+                  "ph": "/ɪnˈstrʌkʃn/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -394,6 +542,42 @@
           ],
           "blanks": [
             45
+          ],
+          "options": [
+            {
+              "no": 45,
+              "answer": "B",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "confirm",
+                  "m": "确认",
+                  "pos": "v.",
+                  "ph": "/kənˈfɜːm/"
+                },
+                {
+                  "k": "B",
+                  "t": "cancel",
+                  "m": "取消",
+                  "pos": "v.",
+                  "ph": "/ˈkænsl/"
+                },
+                {
+                  "k": "C",
+                  "t": "start",
+                  "m": "开始",
+                  "pos": "v.",
+                  "ph": "/stɑːt/"
+                },
+                {
+                  "k": "D",
+                  "t": "claim",
+                  "m": "声称；索赔",
+                  "pos": "v.",
+                  "ph": "/kleɪm/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -445,6 +629,42 @@
           ],
           "blanks": [
             46
+          ],
+          "options": [
+            {
+              "no": 46,
+              "answer": "D",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "fix",
+                  "m": "修理；解决",
+                  "pos": "v.",
+                  "ph": "/fɪks/"
+                },
+                {
+                  "k": "B",
+                  "t": "expose",
+                  "m": "暴露；揭露",
+                  "pos": "v.",
+                  "ph": "/ɪkˈspəʊz/"
+                },
+                {
+                  "k": "C",
+                  "t": "answer",
+                  "m": "回答",
+                  "pos": "v.",
+                  "ph": "/ˈɑːnsə/"
+                },
+                {
+                  "k": "D",
+                  "t": "reject",
+                  "m": "拒绝；拒收",
+                  "pos": "v.",
+                  "ph": "/rɪˈdʒekt/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -501,6 +721,46 @@
           ],
           "blanks": [
             47
+          ],
+          "options": [
+            {
+              "no": 47,
+              "answer": "A",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "informing",
+                  "m": "通知；告知",
+                  "pos": "v.-ing",
+                  "ph": "/ɪnˈfɔːmɪŋ/",
+                  "note": "inform sb. of sth. 通知某人某事",
+                  "unknown": true
+                },
+                {
+                  "k": "B",
+                  "t": "interrupting",
+                  "m": "打断；打扰",
+                  "pos": "v.-ing",
+                  "ph": "/ˌɪntəˈrʌptɪŋ/"
+                },
+                {
+                  "k": "C",
+                  "t": "consulting",
+                  "m": "咨询；请教；查阅",
+                  "pos": "v.-ing",
+                  "ph": "/kənˈsʌltɪŋ/",
+                  "note": "consult sb. 向某人请教",
+                  "unknown": true
+                },
+                {
+                  "k": "D",
+                  "t": "inspiring",
+                  "m": "激励；启发",
+                  "pos": "v.-ing",
+                  "ph": "/ɪnˈspaɪərɪŋ/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -564,6 +824,44 @@
           ],
           "blanks": [
             48
+          ],
+          "options": [
+            {
+              "no": 48,
+              "answer": "C",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "decorate",
+                  "m": "装饰",
+                  "pos": "v.",
+                  "ph": "/ˈdekəreɪt/",
+                  "note": "decorate A with B 用 B 装饰 A",
+                  "unknown": true
+                },
+                {
+                  "k": "B",
+                  "t": "abandon",
+                  "m": "放弃；抛弃",
+                  "pos": "v.",
+                  "ph": "/əˈbændən/"
+                },
+                {
+                  "k": "C",
+                  "t": "return",
+                  "m": "归还；返回",
+                  "pos": "v.",
+                  "ph": "/rɪˈtɜːn/"
+                },
+                {
+                  "k": "D",
+                  "t": "sell",
+                  "m": "卖",
+                  "pos": "v.",
+                  "ph": "/sel/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -627,6 +925,46 @@
           ],
           "blanks": [
             49
+          ],
+          "options": [
+            {
+              "no": 49,
+              "answer": "D",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "ability",
+                  "m": "能力",
+                  "pos": "n.",
+                  "ph": "/əˈbɪləti/"
+                },
+                {
+                  "k": "B",
+                  "t": "promise",
+                  "m": "承诺；诺言",
+                  "pos": "n.",
+                  "ph": "/ˈprɒmɪs/",
+                  "note": "make a promise 许下诺言",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "permission",
+                  "m": "许可；允许",
+                  "pos": "n.",
+                  "ph": "/pəˈmɪʃn/"
+                },
+                {
+                  "k": "D",
+                  "t": "attempt",
+                  "m": "尝试；企图",
+                  "pos": "n.",
+                  "ph": "/əˈtempt/",
+                  "note": "an attempt to do sth. 做某事的尝试",
+                  "unknown": true
+                }
+              ]
+            }
           ]
         },
         {
@@ -678,6 +1016,48 @@
           ],
           "blanks": [
             50
+          ],
+          "options": [
+            {
+              "no": 50,
+              "answer": "B",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "embarrassment",
+                  "m": "尴尬；难堪",
+                  "pos": "n.",
+                  "ph": "/ɪmˈbærəsmənt/"
+                },
+                {
+                  "k": "B",
+                  "t": "delight",
+                  "m": "高兴；愉快",
+                  "pos": "n.",
+                  "ph": "/dɪˈlaɪt/",
+                  "note": "to one's delight 令某人高兴的是",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "credit",
+                  "m": "赞扬；功劳；信用",
+                  "pos": "n.",
+                  "ph": "/ˈkredɪt/",
+                  "note": "give sb. credit for sth. 因某事肯定某人",
+                  "unknown": true
+                },
+                {
+                  "k": "D",
+                  "t": "curiosity",
+                  "m": "好奇心",
+                  "pos": "n.",
+                  "ph": "/ˌkjʊəriˈɒsəti/",
+                  "note": "out of curiosity 出于好奇",
+                  "unknown": true
+                }
+              ]
+            }
           ]
         },
         {
@@ -777,6 +1157,44 @@
           ],
           "blanks": [
             51
+          ],
+          "options": [
+            {
+              "no": 51,
+              "answer": "C",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "produced",
+                  "m": "生产；制造",
+                  "pos": "v.-ed",
+                  "ph": "/prəˈdjuːst/"
+                },
+                {
+                  "k": "B",
+                  "t": "saved",
+                  "m": "挽救；节省",
+                  "pos": "v.-ed",
+                  "ph": "/seɪvd/"
+                },
+                {
+                  "k": "C",
+                  "t": "donated",
+                  "m": "捐赠",
+                  "pos": "v.-ed",
+                  "ph": "/dəʊˈneɪtɪd/",
+                  "note": "donate sth. to sb. 把某物捐给某人",
+                  "unknown": true
+                },
+                {
+                  "k": "D",
+                  "t": "designed",
+                  "m": "设计",
+                  "pos": "v.-ed",
+                  "ph": "/dɪˈzaɪnd/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -830,6 +1248,46 @@
           ],
           "blanks": [
             52
+          ],
+          "options": [
+            {
+              "no": 52,
+              "answer": "A",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "amount",
+                  "m": "数量；金额",
+                  "pos": "n.",
+                  "ph": "/əˈmaʊnt/"
+                },
+                {
+                  "k": "B",
+                  "t": "affair",
+                  "m": "事情；事务",
+                  "pos": "n.",
+                  "ph": "/əˈfeə/",
+                  "note": "public affairs 公共事务",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "operation",
+                  "m": "手术；操作",
+                  "pos": "n.",
+                  "ph": "/ˌɒpəˈreɪʃn/"
+                },
+                {
+                  "k": "D",
+                  "t": "burden",
+                  "m": "负担；重担",
+                  "pos": "n.",
+                  "ph": "/ˈbɜːdn/",
+                  "note": "a burden to sb. 某人的负担",
+                  "unknown": true
+                }
+              ]
+            }
           ]
         },
         {
@@ -843,7 +1301,7 @@
           ],
           "chunks": [
             {
-              "t": "“We're glad … something sweet,”",
+              "t": "“We're glad we were able to work directly with this customer to turn a sticky 53 into something sweet,”",
               "role": "宾语",
               "note": "直接引语，作 said 的宾语"
             },
@@ -883,6 +1341,42 @@
           ],
           "blanks": [
             53
+          ],
+          "options": [
+            {
+              "no": 53,
+              "answer": "D",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "application",
+                  "m": "申请；应用",
+                  "pos": "n.",
+                  "ph": "/ˌæplɪˈkeɪʃn/"
+                },
+                {
+                  "k": "B",
+                  "t": "blessing",
+                  "m": "祝福；幸事",
+                  "pos": "n.",
+                  "ph": "/ˈblesɪŋ/"
+                },
+                {
+                  "k": "C",
+                  "t": "excuse",
+                  "m": "借口",
+                  "pos": "n.",
+                  "ph": "/ɪkˈskjuːs/"
+                },
+                {
+                  "k": "D",
+                  "t": "situation",
+                  "m": "情况；处境",
+                  "pos": "n.",
+                  "ph": "/ˌsɪtʃuˈeɪʃn/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -941,6 +1435,44 @@
           ],
           "blanks": [
             54
+          ],
+          "options": [
+            {
+              "no": 54,
+              "answer": "B",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "critical",
+                  "m": "关键的；批判的",
+                  "pos": "adj.",
+                  "ph": "/ˈkrɪtɪkl/",
+                  "note": "be critical to 对……至关重要",
+                  "unknown": true
+                },
+                {
+                  "k": "B",
+                  "t": "similar",
+                  "m": "相似的",
+                  "pos": "adj.",
+                  "ph": "/ˈsɪmələ/"
+                },
+                {
+                  "k": "C",
+                  "t": "typical",
+                  "m": "典型的",
+                  "pos": "adj.",
+                  "ph": "/ˈtɪpɪkl/"
+                },
+                {
+                  "k": "D",
+                  "t": "dangerous",
+                  "m": "危险的",
+                  "pos": "adj.",
+                  "ph": "/ˈdeɪndʒərəs/"
+                }
+              ]
+            }
           ]
         },
         {
@@ -994,6 +1526,48 @@
           ],
           "blanks": [
             55
+          ],
+          "options": [
+            {
+              "no": 55,
+              "answer": "C",
+              "items": [
+                {
+                  "k": "A",
+                  "t": "break down",
+                  "m": "出故障；崩溃；分解",
+                  "pos": "phr.",
+                  "ph": "/breɪk daʊn/",
+                  "note": "The car broke down. 车坏了。",
+                  "unknown": true
+                },
+                {
+                  "k": "B",
+                  "t": "pay off",
+                  "m": "得到回报；还清",
+                  "pos": "phr.",
+                  "ph": "/peɪ ɒf/",
+                  "note": "All efforts paid off. 努力有了回报。",
+                  "unknown": true
+                },
+                {
+                  "k": "C",
+                  "t": "work out",
+                  "m": "顺利解决；有好结果；算出",
+                  "pos": "phr.",
+                  "ph": "/wɜːk aʊt/",
+                  "unknown": true
+                },
+                {
+                  "k": "D",
+                  "t": "turn up",
+                  "m": "出现；调大（音量）",
+                  "pos": "phr.",
+                  "ph": "/tɜːn ʌp/",
+                  "unknown": true
+                }
+              ]
+            }
           ]
         },
         {

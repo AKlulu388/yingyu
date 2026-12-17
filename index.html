@@ -72,6 +72,16 @@ body.no-chunk .c-tag{display:none}
 body.no-chunk .c{background-image:none}
 body.no-gloss .gloss{display:none}
 
+/* 选项（圈出的词 = 不认识） */
+.opts{margin:7px 0 2px;display:flex;flex-direction:column;gap:5px}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.opt-no{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--accent);background:#F7EBE6;border-radius:3px;padding:1px 5px;line-height:1.4}
+.opt{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px 3px 7px;font-family:var(--serif);font-size:13.5px;color:var(--ink2);cursor:pointer;line-height:1.35}
+.opt b{font-family:var(--mono);font-size:10px;color:var(--ink3);font-weight:700}
+.opt:active{background:#F3EDE0}
+.opt.unk{border-color:#D79A8C;background:#FBF2EE;color:#8A2B18}
+.opt.unk b{color:#A8331F}
+.opt.unk::after{content:"?";font-family:var(--sans);font-size:9px;width:12px;height:12px;border-radius:50%;background:#A8331F;color:#fff;display:inline-grid;place-items:center;margin-left:2px}
 /* 句内解析 —— 紧贴句子，无卡片 */
 .an{display:none;padding:2px 0 2px 12px;margin-top:4px;border-left:2px solid #E0D8C8}
 .sent.open .an{display:block}
@@ -93,6 +103,24 @@ body.no-gloss .gloss{display:none}
 body.always-trans .an{display:block}
 body.always-trans .an-line{display:none}
 body.always-trans .an-foot{display:none}
+
+/* 试卷库 */
+#viewLib{max-width:780px;margin:0 auto;padding:14px 14px 120px}
+.libh{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px}
+.libh b{font-size:15px;font-weight:600}
+.libh span{margin-left:auto;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+.lp{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px;cursor:pointer}
+.lp:active{background:#FCFAF4}
+.lp.on{border-color:#D5BCA8;background:#FFFCF6}
+.lp-t{font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink);margin:0 46px 6px 0;word-break:break-word}
+.lp-m{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+.lp-tag{font-family:var(--sans);font-size:10px;color:#8A2B18;background:#FBF0EC;border:1px solid #E7CFC7;border-radius:4px;padding:1px 5px}
+.lp-bar{height:3px;border-radius:2px;background:#EDE7DA;margin-top:9px;overflow:hidden}
+.lp-bar i{display:block;height:100%;background:#1F8A70}
+.lp-x{position:absolute;right:9px;top:9px;font-size:11px;color:var(--ink3);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:#fff;font-family:var(--sans)}
+.libtip{font-size:12px;color:var(--ink3);line-height:1.9;text-align:center;margin-top:20px;padding:0 10px}
+body.in-lib .secs,body.in-lib .tb,body.in-lib #main,body.in-lib #btnLib{display:none}
+body:not(.in-lib) #viewLib{display:none}
 
 /* 空状态 */
 .empty{text-align:center;padding:60px 20px;color:var(--ink3)}
@@ -135,11 +163,18 @@ body.always-trans .an-foot{display:none}
 <header class="hd">
   <div class="hd-in">
     <div class="hd-t"><b id="pTitle">英语试卷精读</b><span id="pSub">未导入试卷</span></div>
+    <button class="ib" id="btnLib">库</button>
     <button class="ib" id="btnImport">导入</button>
     <button class="ib pri" id="btnWords">生词 0</button>
     <button class="ib" id="btnMenu">⋯</button>
   </div>
 </header>
+
+<div id="viewLib">
+  <div class="libh"><b>我的试卷</b><span id="libSub"></span></div>
+  <div id="libList"></div>
+  <div class="libtip">点一份试卷就打开精读，返回时点左上角「库」<br>导入的新试卷都会存进这里，不会覆盖旧的</div>
+</div>
 
 <div class="secs" id="secs"></div>
 <div class="tb">
@@ -179,11 +214,11 @@ body.always-trans .an-foot{display:none}
 
 <script>
 /* ================= 内置样例（导入文件会覆盖） ================= */
-var SAMPLE = {"paper":"宜春市 2025—2026 学年上学期高三期末考试 英语","sections":[{"type":"cloze","title":"完形填空 41–55","note":"答案按文意推断，仅供参照，请以官方答案核对","answers":{"41":"B fills","42":"A accidentally","43":"D mistake","44":"C charge","45":"B cancel","46":"D reject","47":"A informing","48":"C return","49":"D attempt","50":"B delight","51":"C donated","52":"A amount","53":"D situation","54":"B similar","55":"C work out"},"sentences":[{"en":"Like many kids, Liam sometimes gets to use his mom's phone as a treat.","zh":"和许多孩子一样，利亚姆有时可以玩妈妈的手机，作为一种奖励。","structure":"状语 + 主语 + 状语 + 谓语 + 宾语 + 状语","grammar":["get to do sth 表示“得以、有机会做某事”，比 can 更强调“获得许可”这层意思","as a treat 是介词短语作方式状语，treat 在此为名词“奖励、优待”，不是动词“对待”"],"chunks":[{"t":"Like many kids","role":"状语","note":"方式状语。like 此处是介词“像……一样”，不是动词“喜欢”"},{"t":"Liam","role":"主语","note":"动作的发出者，专有名词"},{"t":"sometimes","role":"状语","note":"频度副词，放在实义动词之前"},{"t":"gets to use","role":"谓语","note":"get to + 动词原形，整体作谓语"},{"t":"his mom's phone","role":"宾语","note":"use 的对象，'s 所有格"},{"t":"as a treat","role":"状语","note":"方式状语，说明“当作什么来用”"}],"words":[{"t":"treat","pos":"n.","ph":"/triːt/","m":"奖励；乐事","note":"动词义“对待、治疗”也高频考：treat sb. well / treat a disease"},{"t":"gets to","pos":"phr.","ph":"/ɡets tə/","m":"得以，有机会","note":"后接动词原形，暗含“被允许”"}]},{"en":"The eight-year-old likes surfing Amazon and 41 the checkout cart with decorations and prizes, but never buys anything.","zh":"这个八岁的孩子喜欢逛亚马逊，把购物车塞满各种装饰品和奖品，却从不买任何东西。","structure":"主语 + 谓语₁ + 宾语₁ + and + 谓语₂ + 宾语₂ + 状语 + but + 分句","grammar":["likes surfing 与 fills 由 and 连接，共享同一个主语，构成并列谓语","fill A with B“用 B 装满 A”是高频固定搭配，41 空即 fills","never 是否定频度副词，放在实义动词 buys 之前"],"chunks":[{"t":"The eight-year-old","role":"主语","note":"形容词转化来的名词，指“这个八岁的孩子”，单数"},{"t":"likes surfing","role":"谓语","note":"like doing sth 表示习惯性地喜欢"},{"t":"Amazon","role":"宾语","note":"surfing 的对象，指亚马逊网站"},{"t":"41 the checkout cart","role":"谓语","note":"41 空填 fills；the checkout cart 是它的宾语，即“结账购物车”"},{"t":"with decorations and prizes","role":"状语","note":"方式状语，说明装进去的是什么"},{"t":"but never buys anything","role":"其他","note":"转折并列分句，主语承前省略"}],"words":[{"t":"surfing","pos":"v.","ph":"/ˈsɜːfɪŋ/","m":"浏览（网页）","note":"本义“冲浪”，surf the Internet 上网浏览"},{"t":"checkout cart","pos":"n.","ph":"/ˈtʃekaʊt kɑːt/","m":"结账购物车","note":"美式 cart、英式 trolley；checkout 结账"},{"t":"decorations","pos":"n.","ph":"/ˌdekəˈreɪʃnz/","m":"装饰品","note":"动词 decorate，形容词 decorative"},{"t":"prizes","pos":"n.","ph":"/praɪzɪz/","m":"奖品","note":"与 price 价格 只差一个字母"}],"blanks":[41]},{"en":"That changed in early May when Liam 42 pressed the “buy” button after adding 30 boxes of Dum-Dums to the cart.","zh":"这种情况在五月初改变了——利亚姆在往购物车加了 30 盒棒棒糖之后，不小心按下了“购买”键。","structure":"主语 + 谓语 + 状语 + 定语从句 + 状语","grammar":["when 引导定语从句修饰 early May，when 在从句中作时间状语，相当于 in which","after adding 是“介词 + 动名词”，作时间状语，逻辑主语与主句一致","42 空填 accidentally，副词修饰谓语 pressed"],"chunks":[{"t":"That","role":"主语","note":"指代上一句“只逛不买”这件事"},{"t":"changed","role":"谓语","note":"不及物动词，change 表“发生变化”"},{"t":"in early May","role":"状语","note":"时间状语，被后面的 when 从句修饰"},{"t":"when Liam 42 pressed the “buy” button","role":"定语","note":"定语从句，修饰 early May"},{"t":"after adding 30 boxes of Dum-Dums to the cart","role":"状语","note":"时间状语；add sth. to sth.“把……加到……”"}],"words":[{"t":"accidentally","pos":"adv.","ph":"/ˌæksɪˈdentəli/","m":"不小心地，意外地","note":"反义 deliberately；词根 accident"},{"t":"pressed","pos":"v.","ph":"/prest/","m":"按，压","note":"press the button 按键；press 也可作名词“新闻界”"},{"t":"button","pos":"n.","ph":"/ˈbʌtn/","m":"按钮","note":"the “buy” button 购买键"},{"t":"cart","pos":"n.","ph":"/kɑːt/","m":"购物车","note":"与前句 checkout cart 呼应"}],"blanks":[42]},{"en":"That is over 70,000 lollipops!","zh":"那可是七万多根棒棒糖！","structure":"主语 + 系动词 + 表语","grammar":["over 在此意为“超过”，可换成 more than；数字后的名词用复数","短句独立成段，起强调作用，是记叙文常见的节奏处理"],"chunks":[{"t":"That","role":"主语","note":"指代 30 盒棒棒糖的总量"},{"t":"is","role":"谓语","note":"系动词"},{"t":"over 70,000 lollipops","role":"补语","note":"表语，说明数量；over = more than"}],"words":[{"t":"lollipops","pos":"n.","ph":"/ˈlɒlipɒps/","m":"棒棒糖","note":"Dum-Dums 是美国常见棒棒糖品牌"},{"t":"over","pos":"prep.","ph":"/ˈəʊvə/","m":"超过","note":"表数量时 = more than"}]},{"en":"Liam's 43 came to light on May 4, when his mother Holly noticed an Amazon 44 for over $4,000 on her account.","zh":"利亚姆的这个失误在 5 月 4 日被发现——他妈妈霍莉注意到账户上有一笔 4000 多美元的亚马逊扣款。","structure":"主语 + 谓语 + 状语 + 定语从句","grammar":["come to light 是固定短语“被发现、曝光”，不及物，没有被动形式","when 引导非限制性定语从句，补充说明 5 月 4 日那天发生的事","43 空填 mistake，44 空填 charge；charge 在此为名词“扣款、费用”"],"chunks":[{"t":"Liam's 43","role":"主语","note":"43 空填 mistake，即“利亚姆的失误”"},{"t":"came to light","role":"谓语","note":"固定短语“被发现、曝光”，came 为过去式"},{"t":"on May 4","role":"状语","note":"时间状语"},{"t":"when his mother Holly noticed an Amazon 44 for over $4,000 on her account","role":"定语","note":"非限制性定语从句，进一步说明那天的情况"}],"words":[{"t":"come to light","pos":"phr.","ph":"/kʌm tə laɪt/","m":"被发现，曝光","note":"light 此处是“光亮”，真相被照亮"},{"t":"noticed","pos":"v.","ph":"/ˈnəʊtɪst/","m":"注意到","note":"notice sb. do / doing sth."},{"t":"charge","pos":"n.","ph":"/tʃɑːdʒ/","m":"扣款；费用","note":"动词义“收费、充电、指控”，一词多义高频"},{"t":"account","pos":"n.","ph":"/əˈkaʊnt/","m":"账户","note":"on one's account 在某人的账户上；account for 解释"}],"blanks":[43,44]},{"en":"Holly contacted Amazon to 45 the order, but the shipment was already on its way.","zh":"霍莉联系亚马逊想取消订单，但货已经在路上了。","structure":"主语 + 谓语 + 宾语 + 目的状语 + but + 分句","grammar":["to cancel the order 是动词不定式作目的状语，回答“联系亚马逊是为了什么”","45 空填 cancel；on its way 是“在途中”，its 指 shipment","but 连接两个并列分句，形成“想取消”与“已发货”的对照"],"chunks":[{"t":"Holly","role":"主语","note":"利亚姆的母亲"},{"t":"contacted","role":"谓语","note":"contact sb. 联系某人，及物动词不加介词"},{"t":"Amazon","role":"宾语","note":"contact 的对象"},{"t":"to 45 the order","role":"状语","note":"目的状语，45 空填 cancel"},{"t":"but the shipment was already on its way","role":"其他","note":"转折并列分句，shipment 指“货物”"}],"words":[{"t":"contacted","pos":"v.","ph":"/ˈkɒntæktɪd/","m":"联系","note":"及物动词，不说 contact with sb."},{"t":"shipment","pos":"n.","ph":"/ˈʃɪpmənt/","m":"货物；装运","note":"词根 ship，-ment 名词后缀"},{"t":"on its way","pos":"phr.","ph":"/ɒn ɪts weɪ/","m":"在途中","note":"= on the way，its 指代货物"}],"blanks":[45]},{"en":"She was told to 46 the delivery to get her money back.","zh":"她被告知拒收这笔货就能拿回钱。","structure":"主语 + 谓语（被动）+ 主语补足语 + 目的状语","grammar":["was told to do 是“被告知做某事”，tell sb. to do 的被动形式，不定式作主语补足语","to get her money back 是目的状语","46 空填 reject“拒收”，比 refuse 更贴合“拒绝签收货物”的语境"],"chunks":[{"t":"She","role":"主语","note":"指霍莉"},{"t":"was told","role":"谓语","note":"被动语态，tell sb. to do 的被动"},{"t":"to 46 the delivery","role":"补语","note":"主语补足语，46 空填 reject"},{"t":"to get her money back","role":"状语","note":"目的状语，get sth. back 拿回某物"}],"words":[{"t":"delivery","pos":"n.","ph":"/dɪˈlɪvəri/","m":"投递；送来的货","note":"动词 deliver；此处指送来的包裹"},{"t":"reject","pos":"v.","ph":"/rɪˈdʒekt/","m":"拒收；拒绝","note":"比 refuse 更强调“不接受送来的东西”"}],"blanks":[46]},{"en":"However, the driver dropped off 22 boxes without 47 her.","zh":"然而，司机放下 22 箱货就走了，并没有通知她。","structure":"状语 + 主语 + 谓语 + 宾语 + 状语","grammar":["dropped off 是“放下、卸下”的短语动词，宾语 22 boxes 放在中间或后面均可","without 是介词，后接动名词，47 空填 informing，构成 without doing“没有做某事”","However 是连接副词，用逗号与主句隔开"],"chunks":[{"t":"However","role":"其他","note":"连接副词，表转折，独立使用"},{"t":"the driver","role":"主语","note":"送货司机"},{"t":"dropped off","role":"谓语","note":"短语动词“放下、卸下”"},{"t":"22 boxes","role":"宾语","note":"drop off 的对象"},{"t":"without 47 her","role":"状语","note":"伴随状语，without + 动名词，47 空填 informing"}],"words":[{"t":"dropped off","pos":"phr.","ph":"/drɒpt ɒf/","m":"放下；让……下车","note":"宾语为代词时要放中间：drop it off"},{"t":"informing","pos":"v.","ph":"/ɪnˈfɔːmɪŋ/","m":"通知","note":"inform sb. of sth.；without informing her 没通知她"}],"blanks":[47]},{"en":"Fortunately, Holly managed to 48 the remaining eight boxes, which arrived two hours later.","zh":"幸运的是，霍莉设法退回了剩下的八箱，那批货两小时后送到了。","structure":"状语 + 主语 + 谓语 + 宾语 + 非限制性定语从句","grammar":["manage to do sth 表示“设法做成某事”，暗含“不容易”","which 引导非限制性定语从句，先行词是 the remaining eight boxes","48 空填 return“退回”，与后文 arrived 呼应"],"chunks":[{"t":"Fortunately","role":"状语","note":"评注性状语，修饰整句"},{"t":"Holly","role":"主语","note":"—"},{"t":"managed","role":"谓语","note":"manage to do 设法做成"},{"t":"to 48 the remaining eight boxes","role":"宾语","note":"managed 的宾语，48 空填 return"},{"t":"which arrived two hours later","role":"定语","note":"非限制性定语从句，先行词是 eight boxes"}],"words":[{"t":"managed to","pos":"phr.","ph":"/ˈmænɪdʒd tə/","m":"设法做成","note":"强调克服困难后成功"},{"t":"remaining","pos":"adj.","ph":"/rɪˈmeɪnɪŋ/","m":"剩下的","note":"动词 remain 的现在分词作定语"},{"t":"return","pos":"v.","ph":"/rɪˈtɜːn/","m":"退回；返回","note":"return sth. 退还某物"}],"blanks":[48]},{"en":"She shared the story on social media with a(n) 49 to sell the 22 boxes of lollipops.","zh":"她把这个故事发到社交媒体上，想试着把 22 箱棒棒糖卖掉。","structure":"主语 + 谓语 + 宾语 + 状语 + 状语","grammar":["share sth. on social media 在社交媒体上分享某事","with an attempt to do 表示“带着做某事的意图”，49 空填 attempt","to sell 是不定式作后置定语，修饰 attempt"],"chunks":[{"t":"She","role":"主语","note":"指霍莉"},{"t":"shared","role":"谓语","note":"share sth. 分享某事"},{"t":"the story","role":"宾语","note":"分享的内容"},{"t":"on social media","role":"状语","note":"地点/方式状语"},{"t":"with a(n) 49 to sell the 22 boxes of lollipops","role":"状语","note":"伴随状语，49 空填 attempt"}],"words":[{"t":"shared","pos":"v.","ph":"/ʃeə/","m":"分享","note":"share sth. with sb. 与某人分享"},{"t":"social media","pos":"n.","ph":"/ˈsəʊʃl ˈmiːdiə/","m":"社交媒体","note":"medium 的复数是 media"},{"t":"attempt","pos":"n.","ph":"/əˈtempt/","m":"尝试，企图","note":"attempt to do sth. 试图做某事"}],"blanks":[49]},{"en":"To her surprise and 50, people in her hometown of Somerset, Kentucky, stepped up.","zh":"让她又惊又喜的是，家乡肯塔基州萨默塞特的人都站了出来。","structure":"状语 + 主语 + 定语 + 谓语","grammar":["to one's surprise 是“令某人惊讶的是”，同类结构还有 to one's delight/relief","50 空填 delight，与 surprise 并列，构成“又惊又喜”","step up 是短语动词“站出来、挺身而出”；people 作主语，谓语用复数"],"chunks":[{"t":"To her surprise and 50","role":"状语","note":"评注性状语，50 空填 delight"},{"t":"people","role":"主语","note":"集合名词，此处表复数"},{"t":"in her hometown of Somerset, Kentucky","role":"定语","note":"介词短语后置修饰 people"},{"t":"stepped up","role":"谓语","note":"短语动词“站出来、出手相助”"}],"words":[{"t":"stepped up","pos":"phr.","ph":"/stept ʌp/","m":"站出来；挺身而出","note":"也可表“加快、增加”"},{"t":"delight","pos":"n.","ph":"/dɪˈlaɪt/","m":"高兴，愉快","note":"to one's delight 令某人高兴的是"}],"blanks":[50]},{"en":"Within two hours, the local banks and doctors' offices declared that they would buy all the lollipops.","zh":"两小时之内，当地的银行和医生诊所就宣布要买下所有棒棒糖。","structure":"状语 + 主语 + 谓语 + 宾语从句","grammar":["Within + 时间段 表示“在……之内”，比 in 更强调期限","declared 后接 that 引导的宾语从句，that 可省略","would buy 是过去将来时，站在“宣布”那一刻看之后的事"],"chunks":[{"t":"Within two hours","role":"状语","note":"时间状语，表期限"},{"t":"the local banks and doctors' offices","role":"主语","note":"并列主语，谓语用复数"},{"t":"declared","role":"谓语","note":"declare that... 宣布……"},{"t":"that they would buy all the lollipops","role":"宾语","note":"宾语从句，would 为过去将来"}],"words":[{"t":"declared","pos":"v.","ph":"/dɪˈkleəd/","m":"宣布，声明","note":"declare that... / declare sth. + adj."},{"t":"within","pos":"prep.","ph":"/wɪˈðɪn/","m":"在……之内","note":"强调期限内，比 in 更正式"}]},{"en":"But in the end, Holly 51 the lollipops instead.","zh":"但最后，霍莉反而把这些棒棒糖捐了出去。","structure":"状语 + 主语 + 谓语 + 宾语 + 状语","grammar":["in the end 是“最后、终于”，与 at the end of 区分（后者指“在……的末端”）","51 空填 donated，与前面的“买下”形成转折","instead 是副词“反而、却”，放在句末"],"chunks":[{"t":"But in the end","role":"状语","note":"转折 + 时间状语"},{"t":"Holly","role":"主语","note":"—"},{"t":"51 the lollipops","role":"谓语","note":"51 空填 donated，donate 的宾语是 the lollipops"},{"t":"instead","role":"状语","note":"副词，表“反而、却”"}],"words":[{"t":"instead","pos":"adv.","ph":"/ɪnˈsted/","m":"反而，却","note":"instead of + 名词/动名词 表示“而不是”"},{"t":"donated","pos":"v.","ph":"/dəʊˈneɪtɪd/","m":"捐赠","note":"donate sth. to sb. 把某物捐给某人"}],"blanks":[51]},{"en":"Shortly after the story went viral, Amazon reached out and refunded her the full 52.","zh":"故事传开之后不久，亚马逊主动联系了她，并全额退款。","structure":"状语从句 + 主语 + 谓语₁ + and + 谓语₂ + 双宾语","grammar":["shortly after 引导时间状语从句，“在……之后不久”","go viral 是固定表达“（内容）病毒式传播、火了”","refund sb. sth. 是双宾语结构：refund her the full amount 退她全款"],"chunks":[{"t":"Shortly after the story went viral","role":"状语","note":"时间状语从句，go viral 指“爆火”"},{"t":"Amazon","role":"主语","note":"—"},{"t":"reached out and refunded her the full 52","role":"谓语","note":"并列谓语；refund 接双宾语，52 空填 amount"}],"words":[{"t":"went viral","pos":"phr.","ph":"/went ˈvaɪrəl/","m":"迅速传播，火了","note":"viral 本义“病毒的”"},{"t":"reached out","pos":"phr.","ph":"/riːtʃt aʊt/","m":"主动联系","note":"reach out to sb. 联系某人"},{"t":"refunded","pos":"v.","ph":"/rɪˈfʌndɪd/","m":"退款","note":"refund sb. sth. 退给某人某物；名词重音在前"}],"blanks":[52]},{"en":"“We're glad we were able to work directly with this customer to turn a sticky 53 into something sweet,” the company said.","zh":"公司表示：“我们很高兴能直接与这位顾客合作，把一个棘手的局面变成甜蜜的结果。”","structure":"直接引语（宾语）+ 主语 + 谓语","grammar":["直接引语整体作 said 的宾语，故用倒装式“引语 + the company said”","be able to do 表示“能够”，比 can 有更多时态形式","turn A into B“把 A 变成 B”，53 空填 situation；sticky 本义“黏的”，引申为“棘手的”"],"chunks":[{"t":"“We're glad … something sweet,”","role":"宾语","note":"直接引语，作 said 的宾语"},{"t":"the company","role":"主语","note":"—"},{"t":"said","role":"谓语","note":"引导引语，主语在后为新闻体常见倒装"}],"words":[{"t":"turn into","pos":"phr.","ph":"/tɜːn ˈɪntuː/","m":"变成","note":"turn A into B 把 A 变成 B"},{"t":"sticky","pos":"adj.","ph":"/ˈstɪki/","m":"黏的；棘手的","note":"a sticky situation 棘手的局面"},{"t":"situation","pos":"n.","ph":"/ˌsɪtʃuˈeɪʃn/","m":"局面，情况","note":"53 空所填"}],"blanks":[53]},{"en":"Holly has some advice for parents who find themselves in a 54 situation.","zh":"霍莉给那些发现自己陷入类似处境的家长一些建议。","structure":"主语 + 谓语 + 宾语 + 定语从句","grammar":["advice 是不可数名词，“一条建议”要说 a piece of advice","who 引导定语从句修饰 parents，find oneself in... 表示“发现自己处于……之中”","54 空填 similar，“类似的处境”"],"chunks":[{"t":"Holly","role":"主语","note":"—"},{"t":"has","role":"谓语","note":"have 的第三人称单数"},{"t":"some advice","role":"宾语","note":"advice 不可数，不能加 -s"},{"t":"for parents who find themselves in a 54 situation","role":"定语","note":"介词短语 + 定语从句，修饰 advice 的接收者"}],"words":[{"t":"advice","pos":"n.","ph":"/ədˈvaɪs/","m":"建议","note":"不可数；动词是 advise，注意 s/c 之别"},{"t":"find oneself","pos":"phr.","ph":"/faɪnd wʌnˈself/","m":"发现自己处于","note":"后接介词短语表处境"},{"t":"similar","pos":"adj.","ph":"/ˈsɪmələ/","m":"相似的","note":"be similar to；54 空所填"}],"blanks":[54]},{"en":"“Don't panic. Everything will eventually 55.”","zh":"“别慌。一切最终都会好起来的。”","structure":"祈使句 + 陈述句","grammar":["Don't panic 是否定祈使句，panic 的过去式为 panicked（加 k）","55 空填 work out“顺利解决、有好结果”，是不及物短语动词","eventually 是“最终”，注意与“可能地”possibly 区分"],"chunks":[{"t":"Don't panic","role":"其他","note":"否定祈使句"},{"t":"Everything","role":"主语","note":"不定代词作主语，谓语用单数"},{"t":"will eventually 55","role":"谓语","note":"55 空填 work out"}],"words":[{"t":"panic","pos":"v.","ph":"/ˈpænɪk/","m":"惊慌","note":"过去式 panicked，现在分词 panicking"},{"t":"eventually","pos":"adv.","ph":"/ɪˈventʃuəli/","m":"最终","note":"≠ possibly“可能地”，是常见混淆点"},{"t":"work out","pos":"phr.","ph":"/wɜːk aʊt/","m":"顺利解决；有好结果","note":"也可表“锻炼、算出”"}],"blanks":[55]},{"en":"Just have faith that everything will be OK, and make sure you lock your phone.","zh":"只要相信一切都会好起来，并且务必把手机锁好。","structure":"谓语₁ + 宾语从句 + and + 谓语₂ + 宾语从句","grammar":["祈使句以动词原形开头：have faith / make sure","have faith that... 中 that 引导同位语从句，说明 faith 的内容","make sure (that)... 表示“确保”，从句常用一般现在时表将来"],"chunks":[{"t":"Just","role":"状语","note":"副词，加强语气“只要、就”"},{"t":"have faith","role":"谓语","note":"祈使句谓语，have faith 有信心"},{"t":"that everything will be OK","role":"宾语","note":"同位语从句，说明 faith 的内容"},{"t":"and make sure you lock your phone","role":"谓语","note":"并列祈使句，make sure 后省略 that"}],"words":[{"t":"have faith","pos":"phr.","ph":"/hæv feɪθ/","m":"有信心，相信","note":"faith 不可数；faith in sb./sth."},{"t":"make sure","pos":"phr.","ph":"/meɪk ʃʊə/","m":"确保","note":"后接从句时 that 常省略"}]}]}]};
+var SAMPLE = {"paper": "宜春市 2025—2026 学年上学期高三期末考试 英语", "sections": [{"type": "cloze", "title": "完形填空 41–55", "note": "答案按文意推断，仅供参照，请以官方答案核对", "answers": {"41": "B fills", "42": "A accidentally", "43": "D mistake", "44": "C charge", "45": "B cancel", "46": "D reject", "47": "A informing", "48": "C return", "49": "D attempt", "50": "B delight", "51": "C donated", "52": "A amount", "53": "D situation", "54": "B similar", "55": "C work out"}, "sentences": [{"en": "Like many kids, Liam sometimes gets to use his mom's phone as a treat.", "zh": "和许多孩子一样，利亚姆有时可以玩妈妈的手机，作为一种奖励。", "structure": "状语 + 主语 + 状语 + 谓语 + 宾语 + 状语", "grammar": ["get to do sth 表示“得以、有机会做某事”，比 can 更强调“获得许可”这层意思", "as a treat 是介词短语作方式状语，treat 在此为名词“奖励、优待”，不是动词“对待”"], "chunks": [{"t": "Like many kids", "role": "状语", "note": "方式状语。like 此处是介词“像……一样”，不是动词“喜欢”"}, {"t": "Liam", "role": "主语", "note": "动作的发出者，专有名词"}, {"t": "sometimes", "role": "状语", "note": "频度副词，放在实义动词之前"}, {"t": "gets to use", "role": "谓语", "note": "get to + 动词原形，整体作谓语"}, {"t": "his mom's phone", "role": "宾语", "note": "use 的对象，'s 所有格"}, {"t": "as a treat", "role": "状语", "note": "方式状语，说明“当作什么来用”"}], "words": [{"t": "treat", "pos": "n.", "ph": "/triːt/", "m": "奖励；乐事", "note": "动词义“对待、治疗”也高频考：treat sb. well / treat a disease"}, {"t": "gets to", "pos": "phr.", "ph": "/ɡets tə/", "m": "得以，有机会", "note": "后接动词原形，暗含“被允许”"}]}, {"en": "The eight-year-old likes surfing Amazon and 41 the checkout cart with decorations and prizes, but never buys anything.", "zh": "这个八岁的孩子喜欢逛亚马逊，把购物车塞满各种装饰品和奖品，却从不买任何东西。", "structure": "主语 + 谓语₁ + 宾语₁ + and + 谓语₂ + 宾语₂ + 状语 + but + 分句", "grammar": ["likes surfing 与 fills 由 and 连接，共享同一个主语，构成并列谓语", "fill A with B“用 B 装满 A”是高频固定搭配，41 空即 fills", "never 是否定频度副词，放在实义动词 buys 之前"], "chunks": [{"t": "The eight-year-old", "role": "主语", "note": "形容词转化来的名词，指“这个八岁的孩子”，单数"}, {"t": "likes surfing", "role": "谓语", "note": "like doing sth 表示习惯性地喜欢"}, {"t": "Amazon", "role": "宾语", "note": "surfing 的对象，指亚马逊网站"}, {"t": "41 the checkout cart", "role": "谓语", "note": "41 空填 fills；the checkout cart 是它的宾语，即“结账购物车”"}, {"t": "with decorations and prizes", "role": "状语", "note": "方式状语，说明装进去的是什么"}, {"t": "but never buys anything", "role": "其他", "note": "转折并列分句，主语承前省略"}], "words": [{"t": "surfing", "pos": "v.", "ph": "/ˈsɜːfɪŋ/", "m": "浏览（网页）", "note": "本义“冲浪”，surf the Internet 上网浏览"}, {"t": "checkout cart", "pos": "n.", "ph": "/ˈtʃekaʊt kɑːt/", "m": "结账购物车", "note": "美式 cart、英式 trolley；checkout 结账"}, {"t": "decorations", "pos": "n.", "ph": "/ˌdekəˈreɪʃnz/", "m": "装饰品", "note": "动词 decorate，形容词 decorative"}, {"t": "prizes", "pos": "n.", "ph": "/praɪzɪz/", "m": "奖品", "note": "与 price 价格 只差一个字母"}], "blanks": [41], "options": [{"no": 41, "answer": "B", "items": [{"k": "A", "t": "covers", "m": "覆盖；包括", "pos": "v.", "ph": "/ˈkʌvəz/"}, {"k": "B", "t": "fills", "m": "装满；填满", "pos": "v.", "ph": "/fɪlz/", "note": "fill A with B 用 B 装满 A；fill in 填写", "unknown": true}, {"k": "C", "t": "compares", "m": "比较；比作", "pos": "v.", "ph": "/kəmˈpeəz/"}, {"k": "D", "t": "combines", "m": "结合；联合", "pos": "v.", "ph": "/kəmˈbaɪnz/"}]}]}, {"en": "That changed in early May when Liam 42 pressed the “buy” button after adding 30 boxes of Dum-Dums to the cart.", "zh": "这种情况在五月初改变了——利亚姆在往购物车加了 30 盒棒棒糖之后，不小心按下了“购买”键。", "structure": "主语 + 谓语 + 状语 + 定语从句 + 状语", "grammar": ["when 引导定语从句修饰 early May，when 在从句中作时间状语，相当于 in which", "after adding 是“介词 + 动名词”，作时间状语，逻辑主语与主句一致", "42 空填 accidentally，副词修饰谓语 pressed"], "chunks": [{"t": "That", "role": "主语", "note": "指代上一句“只逛不买”这件事"}, {"t": "changed", "role": "谓语", "note": "不及物动词，change 表“发生变化”"}, {"t": "in early May", "role": "状语", "note": "时间状语，被后面的 when 从句修饰"}, {"t": "when Liam 42 pressed the “buy” button", "role": "定语", "note": "定语从句，修饰 early May"}, {"t": "after adding 30 boxes of Dum-Dums to the cart", "role": "状语", "note": "时间状语；add sth. to sth.“把……加到……”"}], "words": [{"t": "accidentally", "pos": "adv.", "ph": "/ˌæksɪˈdentəli/", "m": "不小心地，意外地", "note": "反义 deliberately；词根 accident"}, {"t": "pressed", "pos": "v.", "ph": "/prest/", "m": "按，压", "note": "press the button 按键；press 也可作名词“新闻界”"}, {"t": "button", "pos": "n.", "ph": "/ˈbʌtn/", "m": "按钮", "note": "the “buy” button 购买键"}, {"t": "cart", "pos": "n.", "ph": "/kɑːt/", "m": "购物车", "note": "与前句 checkout cart 呼应"}], "blanks": [42], "options": [{"no": 42, "answer": "A", "items": [{"k": "A", "t": "accidentally", "m": "偶然地；意外地", "pos": "adv.", "ph": "/ˌæksɪˈdentəli/"}, {"k": "B", "t": "slightly", "m": "稍微；轻微地", "pos": "adv.", "ph": "/ˈslaɪtli/", "note": "slightly different 略有不同", "unknown": true}, {"k": "C", "t": "gratefully", "m": "感激地", "pos": "adv.", "ph": "/ˈɡreɪtfli/"}, {"k": "D", "t": "fearfully", "m": "害怕地", "pos": "adv.", "ph": "/ˈfɪəfli/"}]}]}, {"en": "That is over 70,000 lollipops!", "zh": "那可是七万多根棒棒糖！", "structure": "主语 + 系动词 + 表语", "grammar": ["over 在此意为“超过”，可换成 more than；数字后的名词用复数", "短句独立成段，起强调作用，是记叙文常见的节奏处理"], "chunks": [{"t": "That", "role": "主语", "note": "指代 30 盒棒棒糖的总量"}, {"t": "is", "role": "谓语", "note": "系动词"}, {"t": "over 70,000 lollipops", "role": "补语", "note": "表语，说明数量；over = more than"}], "words": [{"t": "lollipops", "pos": "n.", "ph": "/ˈlɒlipɒps/", "m": "棒棒糖", "note": "Dum-Dums 是美国常见棒棒糖品牌"}, {"t": "over", "pos": "prep.", "ph": "/ˈəʊvə/", "m": "超过", "note": "表数量时 = more than"}]}, {"en": "Liam's 43 came to light on May 4, when his mother Holly noticed an Amazon 44 for over $4,000 on her account.", "zh": "利亚姆的这个失误在 5 月 4 日被发现——他妈妈霍莉注意到账户上有一笔 4000 多美元的亚马逊扣款。", "structure": "主语 + 谓语 + 状语 + 定语从句", "grammar": ["come to light 是固定短语“被发现、曝光”，不及物，没有被动形式", "when 引导非限制性定语从句，补充说明 5 月 4 日那天发生的事", "43 空填 mistake，44 空填 charge；charge 在此为名词“扣款、费用”"], "chunks": [{"t": "Liam's 43", "role": "主语", "note": "43 空填 mistake，即“利亚姆的失误”"}, {"t": "came to light", "role": "谓语", "note": "固定短语“被发现、曝光”，came 为过去式"}, {"t": "on May 4", "role": "状语", "note": "时间状语"}, {"t": "when his mother Holly noticed an Amazon 44 for over $4,000 on her account", "role": "定语", "note": "非限制性定语从句，进一步说明那天的情况"}], "words": [{"t": "come to light", "pos": "phr.", "ph": "/kʌm tə laɪt/", "m": "被发现，曝光", "note": "light 此处是“光亮”，真相被照亮"}, {"t": "noticed", "pos": "v.", "ph": "/ˈnəʊtɪst/", "m": "注意到", "note": "notice sb. do / doing sth."}, {"t": "charge", "pos": "n.", "ph": "/tʃɑːdʒ/", "m": "扣款；费用", "note": "动词义“收费、充电、指控”，一词多义高频"}, {"t": "account", "pos": "n.", "ph": "/əˈkaʊnt/", "m": "账户", "note": "on one's account 在某人的账户上；account for 解释"}], "blanks": [43, 44], "options": [{"no": 43, "answer": "D", "items": [{"k": "A", "t": "secret", "m": "秘密", "pos": "n.", "ph": "/ˈsiːkrət/"}, {"k": "B", "t": "happiness", "m": "幸福；快乐", "pos": "n.", "ph": "/ˈhæpinəs/"}, {"k": "C", "t": "bargain", "m": "便宜货；讨价还价", "pos": "n.", "ph": "/ˈbɑːɡɪn/"}, {"k": "D", "t": "mistake", "m": "错误", "pos": "n.", "ph": "/mɪˈsteɪk/"}]}, {"no": 44, "answer": "C", "items": [{"k": "A", "t": "plan", "m": "计划", "pos": "n.", "ph": "/plæn/"}, {"k": "B", "t": "gift", "m": "礼物", "pos": "n.", "ph": "/ɡɪft/"}, {"k": "C", "t": "charge", "m": "收费；扣款；指控；充电", "pos": "n./v.", "ph": "/tʃɑːdʒ/", "note": "in charge 负责；free of charge 免费", "unknown": true}, {"k": "D", "t": "instruction", "m": "说明；指示", "pos": "n.", "ph": "/ɪnˈstrʌkʃn/"}]}]}, {"en": "Holly contacted Amazon to 45 the order, but the shipment was already on its way.", "zh": "霍莉联系亚马逊想取消订单，但货已经在路上了。", "structure": "主语 + 谓语 + 宾语 + 目的状语 + but + 分句", "grammar": ["to cancel the order 是动词不定式作目的状语，回答“联系亚马逊是为了什么”", "45 空填 cancel；on its way 是“在途中”，its 指 shipment", "but 连接两个并列分句，形成“想取消”与“已发货”的对照"], "chunks": [{"t": "Holly", "role": "主语", "note": "利亚姆的母亲"}, {"t": "contacted", "role": "谓语", "note": "contact sb. 联系某人，及物动词不加介词"}, {"t": "Amazon", "role": "宾语", "note": "contact 的对象"}, {"t": "to 45 the order", "role": "状语", "note": "目的状语，45 空填 cancel"}, {"t": "but the shipment was already on its way", "role": "其他", "note": "转折并列分句，shipment 指“货物”"}], "words": [{"t": "contacted", "pos": "v.", "ph": "/ˈkɒntæktɪd/", "m": "联系", "note": "及物动词，不说 contact with sb."}, {"t": "shipment", "pos": "n.", "ph": "/ˈʃɪpmənt/", "m": "货物；装运", "note": "词根 ship，-ment 名词后缀"}, {"t": "on its way", "pos": "phr.", "ph": "/ɒn ɪts weɪ/", "m": "在途中", "note": "= on the way，its 指代货物"}], "blanks": [45], "options": [{"no": 45, "answer": "B", "items": [{"k": "A", "t": "confirm", "m": "确认", "pos": "v.", "ph": "/kənˈfɜːm/"}, {"k": "B", "t": "cancel", "m": "取消", "pos": "v.", "ph": "/ˈkænsl/"}, {"k": "C", "t": "start", "m": "开始", "pos": "v.", "ph": "/stɑːt/"}, {"k": "D", "t": "claim", "m": "声称；索赔", "pos": "v.", "ph": "/kleɪm/"}]}]}, {"en": "She was told to 46 the delivery to get her money back.", "zh": "她被告知拒收这笔货就能拿回钱。", "structure": "主语 + 谓语（被动）+ 主语补足语 + 目的状语", "grammar": ["was told to do 是“被告知做某事”，tell sb. to do 的被动形式，不定式作主语补足语", "to get her money back 是目的状语", "46 空填 reject“拒收”，比 refuse 更贴合“拒绝签收货物”的语境"], "chunks": [{"t": "She", "role": "主语", "note": "指霍莉"}, {"t": "was told", "role": "谓语", "note": "被动语态，tell sb. to do 的被动"}, {"t": "to 46 the delivery", "role": "补语", "note": "主语补足语，46 空填 reject"}, {"t": "to get her money back", "role": "状语", "note": "目的状语，get sth. back 拿回某物"}], "words": [{"t": "delivery", "pos": "n.", "ph": "/dɪˈlɪvəri/", "m": "投递；送来的货", "note": "动词 deliver；此处指送来的包裹"}, {"t": "reject", "pos": "v.", "ph": "/rɪˈdʒekt/", "m": "拒收；拒绝", "note": "比 refuse 更强调“不接受送来的东西”"}], "blanks": [46], "options": [{"no": 46, "answer": "D", "items": [{"k": "A", "t": "fix", "m": "修理；解决", "pos": "v.", "ph": "/fɪks/"}, {"k": "B", "t": "expose", "m": "暴露；揭露", "pos": "v.", "ph": "/ɪkˈspəʊz/"}, {"k": "C", "t": "answer", "m": "回答", "pos": "v.", "ph": "/ˈɑːnsə/"}, {"k": "D", "t": "reject", "m": "拒绝；拒收", "pos": "v.", "ph": "/rɪˈdʒekt/"}]}]}, {"en": "However, the driver dropped off 22 boxes without 47 her.", "zh": "然而，司机放下 22 箱货就走了，并没有通知她。", "structure": "状语 + 主语 + 谓语 + 宾语 + 状语", "grammar": ["dropped off 是“放下、卸下”的短语动词，宾语 22 boxes 放在中间或后面均可", "without 是介词，后接动名词，47 空填 informing，构成 without doing“没有做某事”", "However 是连接副词，用逗号与主句隔开"], "chunks": [{"t": "However", "role": "其他", "note": "连接副词，表转折，独立使用"}, {"t": "the driver", "role": "主语", "note": "送货司机"}, {"t": "dropped off", "role": "谓语", "note": "短语动词“放下、卸下”"}, {"t": "22 boxes", "role": "宾语", "note": "drop off 的对象"}, {"t": "without 47 her", "role": "状语", "note": "伴随状语，without + 动名词，47 空填 informing"}], "words": [{"t": "dropped off", "pos": "phr.", "ph": "/drɒpt ɒf/", "m": "放下；让……下车", "note": "宾语为代词时要放中间：drop it off"}, {"t": "informing", "pos": "v.", "ph": "/ɪnˈfɔːmɪŋ/", "m": "通知", "note": "inform sb. of sth.；without informing her 没通知她"}], "blanks": [47], "options": [{"no": 47, "answer": "A", "items": [{"k": "A", "t": "informing", "m": "通知；告知", "pos": "v.-ing", "ph": "/ɪnˈfɔːmɪŋ/", "note": "inform sb. of sth. 通知某人某事", "unknown": true}, {"k": "B", "t": "interrupting", "m": "打断；打扰", "pos": "v.-ing", "ph": "/ˌɪntəˈrʌptɪŋ/"}, {"k": "C", "t": "consulting", "m": "咨询；请教；查阅", "pos": "v.-ing", "ph": "/kənˈsʌltɪŋ/", "note": "consult sb. 向某人请教", "unknown": true}, {"k": "D", "t": "inspiring", "m": "激励；启发", "pos": "v.-ing", "ph": "/ɪnˈspaɪərɪŋ/"}]}]}, {"en": "Fortunately, Holly managed to 48 the remaining eight boxes, which arrived two hours later.", "zh": "幸运的是，霍莉设法退回了剩下的八箱，那批货两小时后送到了。", "structure": "状语 + 主语 + 谓语 + 宾语 + 非限制性定语从句", "grammar": ["manage to do sth 表示“设法做成某事”，暗含“不容易”", "which 引导非限制性定语从句，先行词是 the remaining eight boxes", "48 空填 return“退回”，与后文 arrived 呼应"], "chunks": [{"t": "Fortunately", "role": "状语", "note": "评注性状语，修饰整句"}, {"t": "Holly", "role": "主语", "note": "—"}, {"t": "managed", "role": "谓语", "note": "manage to do 设法做成"}, {"t": "to 48 the remaining eight boxes", "role": "宾语", "note": "managed 的宾语，48 空填 return"}, {"t": "which arrived two hours later", "role": "定语", "note": "非限制性定语从句，先行词是 eight boxes"}], "words": [{"t": "managed to", "pos": "phr.", "ph": "/ˈmænɪdʒd tə/", "m": "设法做成", "note": "强调克服困难后成功"}, {"t": "remaining", "pos": "adj.", "ph": "/rɪˈmeɪnɪŋ/", "m": "剩下的", "note": "动词 remain 的现在分词作定语"}, {"t": "return", "pos": "v.", "ph": "/rɪˈtɜːn/", "m": "退回；返回", "note": "return sth. 退还某物"}], "blanks": [48], "options": [{"no": 48, "answer": "C", "items": [{"k": "A", "t": "decorate", "m": "装饰", "pos": "v.", "ph": "/ˈdekəreɪt/", "note": "decorate A with B 用 B 装饰 A", "unknown": true}, {"k": "B", "t": "abandon", "m": "放弃；抛弃", "pos": "v.", "ph": "/əˈbændən/"}, {"k": "C", "t": "return", "m": "归还；返回", "pos": "v.", "ph": "/rɪˈtɜːn/"}, {"k": "D", "t": "sell", "m": "卖", "pos": "v.", "ph": "/sel/"}]}]}, {"en": "She shared the story on social media with a(n) 49 to sell the 22 boxes of lollipops.", "zh": "她把这个故事发到社交媒体上，想试着把 22 箱棒棒糖卖掉。", "structure": "主语 + 谓语 + 宾语 + 状语 + 状语", "grammar": ["share sth. on social media 在社交媒体上分享某事", "with an attempt to do 表示“带着做某事的意图”，49 空填 attempt", "to sell 是不定式作后置定语，修饰 attempt"], "chunks": [{"t": "She", "role": "主语", "note": "指霍莉"}, {"t": "shared", "role": "谓语", "note": "share sth. 分享某事"}, {"t": "the story", "role": "宾语", "note": "分享的内容"}, {"t": "on social media", "role": "状语", "note": "地点/方式状语"}, {"t": "with a(n) 49 to sell the 22 boxes of lollipops", "role": "状语", "note": "伴随状语，49 空填 attempt"}], "words": [{"t": "shared", "pos": "v.", "ph": "/ʃeə/", "m": "分享", "note": "share sth. with sb. 与某人分享"}, {"t": "social media", "pos": "n.", "ph": "/ˈsəʊʃl ˈmiːdiə/", "m": "社交媒体", "note": "medium 的复数是 media"}, {"t": "attempt", "pos": "n.", "ph": "/əˈtempt/", "m": "尝试，企图", "note": "attempt to do sth. 试图做某事"}], "blanks": [49], "options": [{"no": 49, "answer": "D", "items": [{"k": "A", "t": "ability", "m": "能力", "pos": "n.", "ph": "/əˈbɪləti/"}, {"k": "B", "t": "promise", "m": "承诺；诺言", "pos": "n.", "ph": "/ˈprɒmɪs/", "note": "make a promise 许下诺言", "unknown": true}, {"k": "C", "t": "permission", "m": "许可；允许", "pos": "n.", "ph": "/pəˈmɪʃn/"}, {"k": "D", "t": "attempt", "m": "尝试；企图", "pos": "n.", "ph": "/əˈtempt/", "note": "an attempt to do sth. 做某事的尝试", "unknown": true}]}]}, {"en": "To her surprise and 50, people in her hometown of Somerset, Kentucky, stepped up.", "zh": "让她又惊又喜的是，家乡肯塔基州萨默塞特的人都站了出来。", "structure": "状语 + 主语 + 定语 + 谓语", "grammar": ["to one's surprise 是“令某人惊讶的是”，同类结构还有 to one's delight/relief", "50 空填 delight，与 surprise 并列，构成“又惊又喜”", "step up 是短语动词“站出来、挺身而出”；people 作主语，谓语用复数"], "chunks": [{"t": "To her surprise and 50", "role": "状语", "note": "评注性状语，50 空填 delight"}, {"t": "people", "role": "主语", "note": "集合名词，此处表复数"}, {"t": "in her hometown of Somerset, Kentucky", "role": "定语", "note": "介词短语后置修饰 people"}, {"t": "stepped up", "role": "谓语", "note": "短语动词“站出来、出手相助”"}], "words": [{"t": "stepped up", "pos": "phr.", "ph": "/stept ʌp/", "m": "站出来；挺身而出", "note": "也可表“加快、增加”"}, {"t": "delight", "pos": "n.", "ph": "/dɪˈlaɪt/", "m": "高兴，愉快", "note": "to one's delight 令某人高兴的是"}], "blanks": [50], "options": [{"no": 50, "answer": "B", "items": [{"k": "A", "t": "embarrassment", "m": "尴尬；难堪", "pos": "n.", "ph": "/ɪmˈbærəsmənt/"}, {"k": "B", "t": "delight", "m": "高兴；愉快", "pos": "n.", "ph": "/dɪˈlaɪt/", "note": "to one's delight 令某人高兴的是", "unknown": true}, {"k": "C", "t": "credit", "m": "赞扬；功劳；信用", "pos": "n.", "ph": "/ˈkredɪt/", "note": "give sb. credit for sth. 因某事肯定某人", "unknown": true}, {"k": "D", "t": "curiosity", "m": "好奇心", "pos": "n.", "ph": "/ˌkjʊəriˈɒsəti/", "note": "out of curiosity 出于好奇", "unknown": true}]}]}, {"en": "Within two hours, the local banks and doctors' offices declared that they would buy all the lollipops.", "zh": "两小时之内，当地的银行和医生诊所就宣布要买下所有棒棒糖。", "structure": "状语 + 主语 + 谓语 + 宾语从句", "grammar": ["Within + 时间段 表示“在……之内”，比 in 更强调期限", "declared 后接 that 引导的宾语从句，that 可省略", "would buy 是过去将来时，站在“宣布”那一刻看之后的事"], "chunks": [{"t": "Within two hours", "role": "状语", "note": "时间状语，表期限"}, {"t": "the local banks and doctors' offices", "role": "主语", "note": "并列主语，谓语用复数"}, {"t": "declared", "role": "谓语", "note": "declare that... 宣布……"}, {"t": "that they would buy all the lollipops", "role": "宾语", "note": "宾语从句，would 为过去将来"}], "words": [{"t": "declared", "pos": "v.", "ph": "/dɪˈkleəd/", "m": "宣布，声明", "note": "declare that... / declare sth. + adj."}, {"t": "within", "pos": "prep.", "ph": "/wɪˈðɪn/", "m": "在……之内", "note": "强调期限内，比 in 更正式"}]}, {"en": "But in the end, Holly 51 the lollipops instead.", "zh": "但最后，霍莉反而把这些棒棒糖捐了出去。", "structure": "状语 + 主语 + 谓语 + 宾语 + 状语", "grammar": ["in the end 是“最后、终于”，与 at the end of 区分（后者指“在……的末端”）", "51 空填 donated，与前面的“买下”形成转折", "instead 是副词“反而、却”，放在句末"], "chunks": [{"t": "But in the end", "role": "状语", "note": "转折 + 时间状语"}, {"t": "Holly", "role": "主语", "note": "—"}, {"t": "51 the lollipops", "role": "谓语", "note": "51 空填 donated，donate 的宾语是 the lollipops"}, {"t": "instead", "role": "状语", "note": "副词，表“反而、却”"}], "words": [{"t": "instead", "pos": "adv.", "ph": "/ɪnˈsted/", "m": "反而，却", "note": "instead of + 名词/动名词 表示“而不是”"}, {"t": "donated", "pos": "v.", "ph": "/dəʊˈneɪtɪd/", "m": "捐赠", "note": "donate sth. to sb. 把某物捐给某人"}], "blanks": [51], "options": [{"no": 51, "answer": "C", "items": [{"k": "A", "t": "produced", "m": "生产；制造", "pos": "v.-ed", "ph": "/prəˈdjuːst/"}, {"k": "B", "t": "saved", "m": "挽救；节省", "pos": "v.-ed", "ph": "/seɪvd/"}, {"k": "C", "t": "donated", "m": "捐赠", "pos": "v.-ed", "ph": "/dəʊˈneɪtɪd/", "note": "donate sth. to sb. 把某物捐给某人", "unknown": true}, {"k": "D", "t": "designed", "m": "设计", "pos": "v.-ed", "ph": "/dɪˈzaɪnd/"}]}]}, {"en": "Shortly after the story went viral, Amazon reached out and refunded her the full 52.", "zh": "故事传开之后不久，亚马逊主动联系了她，并全额退款。", "structure": "状语从句 + 主语 + 谓语₁ + and + 谓语₂ + 双宾语", "grammar": ["shortly after 引导时间状语从句，“在……之后不久”", "go viral 是固定表达“（内容）病毒式传播、火了”", "refund sb. sth. 是双宾语结构：refund her the full amount 退她全款"], "chunks": [{"t": "Shortly after the story went viral", "role": "状语", "note": "时间状语从句，go viral 指“爆火”"}, {"t": "Amazon", "role": "主语", "note": "—"}, {"t": "reached out and refunded her the full 52", "role": "谓语", "note": "并列谓语；refund 接双宾语，52 空填 amount"}], "words": [{"t": "went viral", "pos": "phr.", "ph": "/went ˈvaɪrəl/", "m": "迅速传播，火了", "note": "viral 本义“病毒的”"}, {"t": "reached out", "pos": "phr.", "ph": "/riːtʃt aʊt/", "m": "主动联系", "note": "reach out to sb. 联系某人"}, {"t": "refunded", "pos": "v.", "ph": "/rɪˈfʌndɪd/", "m": "退款", "note": "refund sb. sth. 退给某人某物；名词重音在前"}], "blanks": [52], "options": [{"no": 52, "answer": "A", "items": [{"k": "A", "t": "amount", "m": "数量；金额", "pos": "n.", "ph": "/əˈmaʊnt/"}, {"k": "B", "t": "affair", "m": "事情；事务", "pos": "n.", "ph": "/əˈfeə/", "note": "public affairs 公共事务", "unknown": true}, {"k": "C", "t": "operation", "m": "手术；操作", "pos": "n.", "ph": "/ˌɒpəˈreɪʃn/"}, {"k": "D", "t": "burden", "m": "负担；重担", "pos": "n.", "ph": "/ˈbɜːdn/", "note": "a burden to sb. 某人的负担", "unknown": true}]}]}, {"en": "“We're glad we were able to work directly with this customer to turn a sticky 53 into something sweet,” the company said.", "zh": "公司表示：“我们很高兴能直接与这位顾客合作，把一个棘手的局面变成甜蜜的结果。”", "structure": "直接引语（宾语）+ 主语 + 谓语", "grammar": ["直接引语整体作 said 的宾语，故用倒装式“引语 + the company said”", "be able to do 表示“能够”，比 can 有更多时态形式", "turn A into B“把 A 变成 B”，53 空填 situation；sticky 本义“黏的”，引申为“棘手的”"], "chunks": [{"t": "“We're glad we were able to work directly with this customer to turn a sticky 53 into something sweet,”", "role": "宾语", "note": "直接引语，作 said 的宾语"}, {"t": "the company", "role": "主语", "note": "—"}, {"t": "said", "role": "谓语", "note": "引导引语，主语在后为新闻体常见倒装"}], "words": [{"t": "turn into", "pos": "phr.", "ph": "/tɜːn ˈɪntuː/", "m": "变成", "note": "turn A into B 把 A 变成 B"}, {"t": "sticky", "pos": "adj.", "ph": "/ˈstɪki/", "m": "黏的；棘手的", "note": "a sticky situation 棘手的局面"}, {"t": "situation", "pos": "n.", "ph": "/ˌsɪtʃuˈeɪʃn/", "m": "局面，情况", "note": "53 空所填"}], "blanks": [53], "options": [{"no": 53, "answer": "D", "items": [{"k": "A", "t": "application", "m": "申请；应用", "pos": "n.", "ph": "/ˌæplɪˈkeɪʃn/"}, {"k": "B", "t": "blessing", "m": "祝福；幸事", "pos": "n.", "ph": "/ˈblesɪŋ/"}, {"k": "C", "t": "excuse", "m": "借口", "pos": "n.", "ph": "/ɪkˈskjuːs/"}, {"k": "D", "t": "situation", "m": "情况；处境", "pos": "n.", "ph": "/ˌsɪtʃuˈeɪʃn/"}]}]}, {"en": "Holly has some advice for parents who find themselves in a 54 situation.", "zh": "霍莉给那些发现自己陷入类似处境的家长一些建议。", "structure": "主语 + 谓语 + 宾语 + 定语从句", "grammar": ["advice 是不可数名词，“一条建议”要说 a piece of advice", "who 引导定语从句修饰 parents，find oneself in... 表示“发现自己处于……之中”", "54 空填 similar，“类似的处境”"], "chunks": [{"t": "Holly", "role": "主语", "note": "—"}, {"t": "has", "role": "谓语", "note": "have 的第三人称单数"}, {"t": "some advice", "role": "宾语", "note": "advice 不可数，不能加 -s"}, {"t": "for parents who find themselves in a 54 situation", "role": "定语", "note": "介词短语 + 定语从句，修饰 advice 的接收者"}], "words": [{"t": "advice", "pos": "n.", "ph": "/ədˈvaɪs/", "m": "建议", "note": "不可数；动词是 advise，注意 s/c 之别"}, {"t": "find oneself", "pos": "phr.", "ph": "/faɪnd wʌnˈself/", "m": "发现自己处于", "note": "后接介词短语表处境"}, {"t": "similar", "pos": "adj.", "ph": "/ˈsɪmələ/", "m": "相似的", "note": "be similar to；54 空所填"}], "blanks": [54], "options": [{"no": 54, "answer": "B", "items": [{"k": "A", "t": "critical", "m": "关键的；批判的", "pos": "adj.", "ph": "/ˈkrɪtɪkl/", "note": "be critical to 对……至关重要", "unknown": true}, {"k": "B", "t": "similar", "m": "相似的", "pos": "adj.", "ph": "/ˈsɪmələ/"}, {"k": "C", "t": "typical", "m": "典型的", "pos": "adj.", "ph": "/ˈtɪpɪkl/"}, {"k": "D", "t": "dangerous", "m": "危险的", "pos": "adj.", "ph": "/ˈdeɪndʒərəs/"}]}]}, {"en": "“Don't panic. Everything will eventually 55.”", "zh": "“别慌。一切最终都会好起来的。”", "structure": "祈使句 + 陈述句", "grammar": ["Don't panic 是否定祈使句，panic 的过去式为 panicked（加 k）", "55 空填 work out“顺利解决、有好结果”，是不及物短语动词", "eventually 是“最终”，注意与“可能地”possibly 区分"], "chunks": [{"t": "Don't panic", "role": "其他", "note": "否定祈使句"}, {"t": "Everything", "role": "主语", "note": "不定代词作主语，谓语用单数"}, {"t": "will eventually 55", "role": "谓语", "note": "55 空填 work out"}], "words": [{"t": "panic", "pos": "v.", "ph": "/ˈpænɪk/", "m": "惊慌", "note": "过去式 panicked，现在分词 panicking"}, {"t": "eventually", "pos": "adv.", "ph": "/ɪˈventʃuəli/", "m": "最终", "note": "≠ possibly“可能地”，是常见混淆点"}, {"t": "work out", "pos": "phr.", "ph": "/wɜːk aʊt/", "m": "顺利解决；有好结果", "note": "也可表“锻炼、算出”"}], "blanks": [55], "options": [{"no": 55, "answer": "C", "items": [{"k": "A", "t": "break down", "m": "出故障；崩溃；分解", "pos": "phr.", "ph": "/breɪk daʊn/", "note": "The car broke down. 车坏了。", "unknown": true}, {"k": "B", "t": "pay off", "m": "得到回报；还清", "pos": "phr.", "ph": "/peɪ ɒf/", "note": "All efforts paid off. 努力有了回报。", "unknown": true}, {"k": "C", "t": "work out", "m": "顺利解决；有好结果；算出", "pos": "phr.", "ph": "/wɜːk aʊt/", "unknown": true}, {"k": "D", "t": "turn up", "m": "出现；调大（音量）", "pos": "phr.", "ph": "/tɜːn ʌp/", "unknown": true}]}]}, {"en": "Just have faith that everything will be OK, and make sure you lock your phone.", "zh": "只要相信一切都会好起来，并且务必把手机锁好。", "structure": "谓语₁ + 宾语从句 + and + 谓语₂ + 宾语从句", "grammar": ["祈使句以动词原形开头：have faith / make sure", "have faith that... 中 that 引导同位语从句，说明 faith 的内容", "make sure (that)... 表示“确保”，从句常用一般现在时表将来"], "chunks": [{"t": "Just", "role": "状语", "note": "副词，加强语气“只要、就”"}, {"t": "have faith", "role": "谓语", "note": "祈使句谓语，have faith 有信心"}, {"t": "that everything will be OK", "role": "宾语", "note": "同位语从句，说明 faith 的内容"}, {"t": "and make sure you lock your phone", "role": "谓语", "note": "并列祈使句，make sure 后省略 that"}], "words": [{"t": "have faith", "pos": "phr.", "ph": "/hæv feɪθ/", "m": "有信心，相信", "note": "faith 不可数；faith in sb./sth."}, {"t": "make sure", "pos": "phr.", "ph": "/meɪk ʃʊə/", "m": "确保", "note": "后接从句时 that 常省略"}]}]}]};
 
 /* ================= 状态 ================= */
-var K = {paper:'enrev:paper', stars:'enrev:stars', master:'enrev:master', ui:'enrev:ui'};
-var P = null, sec = 0;
+var K = {lib:'enrev:lib', cur:'enrev:cur', paper:'enrev:paper', stars:'enrev:stars', master:'enrev:master', ui:'enrev:ui'};
+var lib = [], curId = null, P = null, sec = 0;
 var stars = load(K.stars, {});
 var master = load(K.master, {});
 var ui = Object.assign({chunk:true, gloss:false, trans:false, onlyNew:false}, load(K.ui, {}));
@@ -222,6 +257,9 @@ function resolve(list, text){
 }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+/* 掌握度键：按试卷隔离，换卷不串 */
+function mkey(si, idx){ return (curId || 'x') + '#' + si + '-' + idx; }
+
 /* ================= 渲染一句 ================= */
 var RC = {"主语":"s","谓语":"v","宾语":"o","定语":"attr","状语":"adv","补语":"comp","其他":"misc"};
 var RS = {"主语":"主","谓语":"谓","宾语":"宾","定语":"定","状语":"状","补语":"补","其他":"并"};
@@ -257,14 +295,24 @@ function renderSent(sen, si, idx){
     html += seg; i2 = j;
   }
 
+  var optHtml = '';
+  if (sen.options && sen.options.length){
+    optHtml = '<div class="opts">' + sen.options.map(function(o){
+      var its = (o.items || []).map(function(it, k){
+        return '<button class="opt'+(it.unknown?' unk':'')+'" data-opt="'+o.no+','+k+'"><b>'+esc(it.k)+'</b>'+esc(it.t)+'</button>';
+      }).join('');
+      return '<div class="opt-row"><span class="opt-no">'+esc(o.no)+'</span>'+its+'</div>';
+    }).join('') + '</div>';
+  }
+
   var notes = chunks.map(function(c, i){
     return '<div class="an-line" data-note="'+i+'"><b>'+esc(c.data.role)+'</b>　'+esc(c.data.note || c.data.t)+'</div>';
   }).join('');
   var grams = (sen.grammar || []).map(function(g){ return '<div class="an-line g">'+esc(g)+'</div>'; }).join('');
-  var lv = master[si + '-' + idx] || 0;
+  var lv = master[mkey(si, idx)] || 0;
 
   return '<div class="sent m'+lv+'" data-si="'+si+'" data-idx="'+idx+'">'+
-    '<div class="st">'+html+'</div>'+
+    '<div class="st">'+html+'</div>'+ optHtml +
     '<div class="an">'+
       (sen.zh ? '<p class="an-zh">'+esc(sen.zh)+'</p>' : '')+
       notes + grams +
@@ -282,16 +330,18 @@ function render(){
   var main = document.getElementById('main');
   if (!P || !P.sections || !P.sections.length){
     document.getElementById('pTitle').textContent = '英语试卷精读';
-    document.getElementById('pSub').textContent = '未导入试卷';
+    document.getElementById('pSub').textContent = '未打开试卷';
     document.getElementById('secs').innerHTML = '';
     document.getElementById('prog').textContent = '';
-    main.innerHTML = '<div class="empty"><b>还没有试卷</b><p>点右上角“导入”，选一个 JSON 文件。<br>也可以直接把文件拖到页面里。</p></div>';
+    main.innerHTML = '<div class="empty"><b>还没有打开试卷</b><p>点左上角「库」挑一份，或点「导入」加新试卷。</p></div>';
     return;
   }
   document.getElementById('pTitle').textContent = P.paper || '未命名试卷';
   var S = P.sections[sec] || P.sections[0];
+  if (!S) { main.innerHTML = ''; return; }
+  if (!S.sentences) S.sentences = [];
   var total = S.sentences.length, done = 0;
-  S.sentences.forEach(function(s, i){ if ((master[sec+'-'+i]||0) === 3) done++; });
+  S.sentences.forEach(function(s, i){ if ((master[mkey(sec, i)]||0) === 3) done++; });
   document.getElementById('pSub').textContent = (S.title || '') + ' · ' + total + ' 句';
   document.getElementById('prog').textContent = '已会 ' + done + '/' + total;
 
@@ -301,12 +351,93 @@ function render(){
 
   var list = [];
   S.sentences.forEach(function(s, i){
-    if (ui.onlyNew && (master[sec+'-'+i]||0) === 3) return;
+    if (ui.onlyNew && (master[mkey(sec, i)]||0) === 3) return;
     list.push(renderSent(s, sec, i));
   });
   main.innerHTML = list.length ? list.join('') :
     '<div class="empty"><b>这一篇都标成“已会”了</b><p>关掉“只看未掌握”就能看到全部句子。</p></div>';
 }
+
+/* ================= 试卷库 ================= */
+function saveLib(){ save(K.lib, lib); }
+function libItem(id){
+  for (var i=0;i<lib.length;i++) if (lib[i].id === id) return lib[i];
+  return null;
+}
+function statsOf(it){
+  var tot = 0, done = 0;
+  (it.p.sections||[]).forEach(function(s, si){
+    (s.sentences||[]).forEach(function(x, i){
+      tot++;
+      if ((master[it.id + '#' + si + '-' + i]||0) === 3) done++;
+    });
+  });
+  return {tot:tot, done:done};
+}
+function renderLib(){
+  document.getElementById('pTitle').textContent = '试卷库';
+  document.getElementById('pSub').textContent = lib.length ? ('共 ' + lib.length + ' 份') : '还没有试卷';
+  document.getElementById('libSub').textContent = lib.length ? (lib.length + ' 份') : '';
+
+  var box = document.getElementById('libList');
+  if (!lib.length){
+    box.innerHTML = '<div class="empty"><b>试卷库是空的</b><p>点右上角「导入」，选一个 JSON 试卷文件。<br>导进去就存在这台设备上，下次点开接着复习。</p></div>';
+    return;
+  }
+  var list = lib.slice().sort(function(a,b){ return (b.at||0) - (a.at||0); });
+  box.innerHTML = list.map(function(it){
+    var st = statsOf(it), pct = st.tot ? Math.round(st.done / st.tot * 100) : 0;
+    var n = (it.p.sections||[]).length;
+    return '<div class="lp'+(it.id===curId?' on':'')+'" data-open="'+it.id+'">'+
+      '<div class="lp-t">'+esc(it.p.paper || '未命名试卷')+'</div>'+
+      '<div class="lp-m">'+
+        '<span>'+n+' 篇</span><span>'+st.tot+' 句</span><span>已会 '+st.done+'/'+st.tot+'</span>'+
+        (it.id===curId ? '<span class="lp-tag">在看</span>' : '')+
+      '</div>'+
+      '<div class="lp-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<span class="lp-x" data-del="'+it.id+'">删除</span>'+
+    '</div>';
+  }).join('');
+}
+function setView(v){
+  document.body.classList.toggle('in-lib', v === 'lib');
+  if (v === 'lib') renderLib();
+}
+function openPaper(id){
+  var it = libItem(id);
+  if (!it) return;
+  P = it.p; curId = id; sec = 0;
+  save(K.cur, id);
+  setView('paper');
+  render();
+  window.scrollTo({top:0});
+}
+document.getElementById('libList').addEventListener('click', function(e){
+  var d = e.target.closest('[data-del]');
+  if (d){
+    e.stopPropagation();
+    var id = d.getAttribute('data-del'), it = libItem(id);
+    var name = (it && it.p && it.p.paper) || '这份试卷';
+    if (!confirm('从试卷库删除「' + name + '」？\n只删这份试卷，生词本会保留。')) return;
+    lib = lib.filter(function(x){ return x.id !== id; });
+    Object.keys(master).forEach(function(k){ if (k.indexOf(id + '#') === 0) delete master[k]; });
+    save(K.master, master);
+    if (curId === id){
+      curId = lib.length ? lib[0].id : null;
+      P = curId ? libItem(curId).p : null;
+      save(K.cur, curId);
+    }
+    saveLib(); renderLib();
+    toast('已删除');
+    return;
+  }
+  var o = e.target.closest('[data-open]');
+  if (o) openPaper(o.getAttribute('data-open'));
+});
+document.getElementById('btnLib').addEventListener('click', function(){
+  setView('lib');
+  window.scrollTo({top:0});
+});
 
 /* ================= 事件 ================= */
 document.addEventListener('click', function(e){
@@ -316,7 +447,7 @@ document.addEventListener('click', function(e){
   var mk = t.closest('.mk');
   if (mk){
     e.stopPropagation();
-    var key = mk.getAttribute('data-s'), lv = +mk.getAttribute('data-lv');
+    var key = (curId||'x') + '#' + mk.getAttribute('data-s'), lv = +mk.getAttribute('data-lv');
     if (master[key] === lv) delete master[key]; else master[key] = lv;
     save(K.master, master);
     var box = mk.closest('.an').parentNode;
@@ -326,7 +457,7 @@ document.addEventListener('click', function(e){
       b.classList.toggle('on', +b.getAttribute('data-lv') === lvNow);
     });
     var S = P.sections[sec], tot = S.sentences.length, dn = 0;
-    S.sentences.forEach(function(s,i){ if ((master[sec+'-'+i]||0) === 3) dn++; });
+    S.sentences.forEach(function(s,i){ if ((master[mkey(sec, i)]||0) === 3) dn++; });
     document.getElementById('prog').textContent = '已会 ' + dn + '/' + tot;
     return;
   }
@@ -353,6 +484,24 @@ document.addEventListener('click', function(e){
     currentWord = ws[wi].data;
     var r = wEl.getBoundingClientRect();
     showPop(currentWord, r.left + r.width/2, r.top);
+    return;
+  }
+
+  /* 选项：点开看释义，可加入生词本 */
+  var oEl = t.closest('.opt');
+  if (oEl){
+    e.stopPropagation();
+    var oSent = oEl.closest('.sent');
+    var osi = +oSent.getAttribute('data-si'), oidx = +oSent.getAttribute('data-idx');
+    var pr = (oEl.getAttribute('data-opt') || '').split(',');
+    var ono = +pr[0], ok = +pr[1];
+    var og = null;
+    (P.sections[osi].sentences[oidx].options || []).forEach(function(o){ if (+o.no === ono) og = o; });
+    if (!og || !og.items || !og.items[ok]) return;
+    var oi = og.items[ok];
+    currentWord = {t: oi.t, pos: oi.pos || '', ph: oi.ph || '', m: oi.m || '', note: oi.note || ''};
+    var orc = oEl.getBoundingClientRect();
+    showPop(currentWord, orc.left + orc.width/2, orc.top);
     return;
   }
 
@@ -481,22 +630,41 @@ fileIn.addEventListener('change', function(e){
   var f = e.target.files[0]; if (!f) return;
   var rd = new FileReader();
   rd.onload = function(){
-    try { applyPaper(JSON.parse(rd.result)); toast('已导入：' + f.name); }
+    try { applyPaper(JSON.parse(rd.result), f.name); }
     catch(err){ toast('JSON 解析失败：' + err.message); }
   };
   rd.readAsText(f, 'utf-8');
   fileIn.value = '';
 });
 
-function applyPaper(obj){
+/* 导入 = 往试卷库里加一份，不覆盖已有 */
+function applyPaper(obj, fileName){
   if (!obj || !obj.sections || !obj.sections.length) throw new Error('缺少 sections 字段');
   obj.sections.forEach(function(s){
     if (!s.sentences) s.sentences = [];
   });
-  P = obj; sec = 0;
-  save(K.paper, P);
-  render();
-  window.scrollTo({top:0});
+  var title = obj.paper || (fileName || '').replace(/\.json$/i, '') || '未命名试卷';
+  obj.paper = title;
+
+  var same = null;
+  lib.forEach(function(it){ if ((it.p.paper || '') === title) same = it; });
+
+  if (same){
+    if (!confirm('试卷库里已有「' + title + '」，用新文件覆盖它吗？\n选“取消”则导入成另一份。')) {
+      var nid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+      lib.push({id: nid, at: Date.now(), p: obj});
+      saveLib(); openPaper(nid); toast('已加入试卷库：' + title);
+      return 'new';
+    }
+    same.p = obj; same.at = Date.now();
+    saveLib(); openPaper(same.id); toast('已更新：' + title);
+    return 'update';
+  }
+
+  var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  lib.push({id: id, at: Date.now(), p: obj});
+  saveLib(); openPaper(id); toast('已加入试卷库：' + title);
+  return 'new';
 }
 
 /* 拖拽 */
@@ -512,7 +680,7 @@ var dz = document.getElementById('dz'), dcount = 0;
       if (f){
         var rd = new FileReader();
         rd.onload = function(){
-          try { applyPaper(JSON.parse(rd.result)); toast('已导入：' + f.name); }
+          try { applyPaper(JSON.parse(rd.result), f.name); }
           catch(err){ toast('JSON 解析失败'); }
         };
         rd.readAsText(f, 'utf-8');
@@ -547,22 +715,25 @@ document.getElementById('btnExportWords').addEventListener('click', function(){
   download('生词本.txt', txt, 'text/plain;charset=utf-8');
 });
 document.getElementById('mClear').addEventListener('click', function(){
-  if (!confirm('清除本机的试卷、生词和掌握度？')) return;
-  [K.paper, K.stars, K.master, K.ui].forEach(function(k){ localStorage.removeItem(k); });
-  stars = {}; master = {}; ui = {chunk:true, gloss:false, trans:false, onlyNew:false};
-  P = SAMPLE ? JSON.parse(JSON.stringify(SAMPLE)) : null;
-  closeSheets(); render(); renderWords(); toast('已清除');
+  if (!confirm('清除本机的试卷库、生词和掌握度？')) return;
+  [K.lib, K.cur, K.paper, K.stars, K.master].forEach(function(k){ localStorage.removeItem(k); });
+  stars = {}; master = {}; lib = []; curId = null; P = null;
+  ui = {chunk:true, gloss:false, trans:false, onlyNew:false};
+  save(K.ui, ui);
+  closeSheets(); setView('lib'); renderLib(); renderWords(); toast('已清除');
 });
 document.getElementById('mAbout').addEventListener('click', function(){
   closeSheets();
   alert(
     '英语试卷精读\n\n' +
+    '· 「库」：所有导入过的试卷都在这里，点哪份看哪份\n' +
+    '· 导入：每次导入都会往库里加一份，不会覆盖旧的\n' +
     '· 点句子：展开译文与语法，直接贴在句下\n' +
     '· 点彩色块：标出它是什么成分\n' +
     '· 点带虚线的词：看音标、词性、释义，可加生词本\n' +
     '· “不会 / 模糊 / 已会”：给句子标掌握度，左侧竖条变色\n' +
     '· 键盘 J / K 换句，空格展开\n\n' +
-    '数据只存在这台设备的浏览器里。换设备请用“导出复习数据”带走。'
+    '试卷和进度只存在这台设备上。换设备请用“导出复习数据”带走。'
   );
 });
 
@@ -579,7 +750,7 @@ document.addEventListener('keydown', function(e){
   }
   if (e.key === ' '){ e.preventDefault(); if (current) current.classList.toggle('open'); }
   if (['1','2','3'].indexOf(e.key) >= 0 && current){
-    var key = current.getAttribute('data-si') + '-' + current.getAttribute('data-idx');
+    var key = (curId||'x') + '#' + current.getAttribute('data-si') + '-' + current.getAttribute('data-idx');
     var lv = +e.key;
     if (master[key] === lv) delete master[key]; else master[key] = lv;
     save(K.master, master); render();
@@ -588,10 +759,36 @@ document.addEventListener('keydown', function(e){
 
 /* 启动 */
 (function init(){
-  var saved = load(K.paper, null);
-  P = saved || (SAMPLE ? JSON.parse(JSON.stringify(SAMPLE)) : null);
-  if (!saved && SAMPLE){ P = JSON.parse(JSON.stringify(SAMPLE)); }
-  render();
+  var savedLib = load(K.lib, null);
+  if (savedLib && savedLib.length){
+    lib = savedLib.filter(function(x){ return x && x.p && x.p.sections; });
+    curId = load(K.cur, null);
+    if (!libItem(curId)) curId = lib.length ? lib[0].id : null;
+  } else {
+    /* 老版本只有单份试卷，搬进库里 */
+    var old = load(K.paper, null);
+    var seed = old || (SAMPLE ? JSON.parse(JSON.stringify(SAMPLE)) : null);
+    if (seed){
+      lib = [{id:'p_seed', at: Date.now(), p: seed}];
+      curId = 'p_seed';
+      saveLib(); save(K.cur, curId);
+      if (old){
+        var nm = {};
+        Object.keys(master).forEach(function(k){
+          if (k.indexOf('#') < 0) nm['p_seed#' + k] = master[k];
+        });
+        master = nm;
+        save(K.master, master);
+        localStorage.removeItem(K.paper);
+      }
+    }
+  }
+  if (curId && lib.length){
+    openPaper(curId);
+  } else {
+    setView('lib');
+    renderLib();
+  }
   renderWords();
 })();
 </script>
