@@ -1,0 +1,28 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 压缩包
+*.zip
+*.rar
+*.7z
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+~$*
+
+# 凭据
+.git-credentials
+.env
+
+# Android 构建产物
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.keystore
+*.jks
