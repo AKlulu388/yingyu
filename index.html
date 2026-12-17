@@ -758,7 +758,9 @@ document.addEventListener('keydown', function(e){
 });
 
 /* 启动 */
+var SEED_VER = 'opt-2026-12-17';
 (function init(){
+  var savedVer = localStorage.getItem('enrev:seedver') || '';
   var savedLib = load(K.lib, null);
   if (savedLib && savedLib.length){
     lib = savedLib.filter(function(x){ return x && x.p && x.p.sections; });
@@ -782,6 +784,24 @@ document.addEventListener('keydown', function(e){
         localStorage.removeItem(K.paper);
       }
     }
+  }
+  /* 内置样例/旧版导入的宜春卷没有选项：随版本自动换成带选项的新样例 */
+  if (SAMPLE){
+    var dirty = false;
+    var hasOpts = function(p){
+      return (p.sections || []).some(function(sc){
+        return (sc.sentences || []).some(function(s){ return s.options && s.options.length; });
+      });
+    };
+    lib.forEach(function(x){
+      if (x.id === 'p_seed'){
+        if (savedVer !== SEED_VER){ x.p = JSON.parse(JSON.stringify(SAMPLE)); dirty = true; }
+      } else if (x.p && x.p.paper === SAMPLE.paper && !hasOpts(x.p)){
+        x.p = JSON.parse(JSON.stringify(SAMPLE)); dirty = true;
+      }
+    });
+    if (dirty) saveLib();
+    try { localStorage.setItem('enrev:seedver', SEED_VER); } catch(e){}
   }
   if (curId && lib.length){
     openPaper(curId);
